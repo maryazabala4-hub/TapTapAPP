@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TapTap - E-Wallet System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="page active">
+        <div class="container">
+            <div class="login-card">
+                <div class="logo">
+                    <h1>🔵 TapTap</h1>
+                    <p>Simple E-Wallet System</p>
+                </div>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" name="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Login</button>
+                </form>
+                <div class="demo-accounts">
+                    <p><strong>Demo Accounts:</strong></p>
+                    <p>Username: user | Password: 1234</p>
+                    <p>Username: admin | Password: admin</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Page -->
+    <div id="dashboardPage" class="page">
+        <div class="container">
+            <header class="dashboard-header">
+                <div class="header-content">
+                    <h1>TapTap</h1>
+                    <button id="logoutBtn" class="btn-secondary">Logout</button>
+                </div>
+            </header>
+            
+            <main class="dashboard-content">
+                <div class="welcome-section">
+                    <h2>Welcome, <span id="userName">User</span>!</h2>
+                </div>
+                
+                <div class="balance-card">
+                    <h3>Current Balance</h3>
+                    <div class="balance-amount">₱<span id="balance">1,000.00</span></div>
+                </div>
+                
+                <div class="action-buttons">
+                    <button id="sendMoneyBtn" class="btn-primary btn-large">
+                        💸 Send Money
+                    </button>
+                    <button id="cashInBtn" class="btn-primary btn-large">
+                        💰 Cash In
+                    </button>
+                    <button id="transactionHistoryBtn" class="btn-secondary btn-large">
+                        📋 Transaction History
+                    </button>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Send Money Page -->
+    <div id="sendMoneyPage" class="page">
+        <div class="container">
+            <header class="page-header">
+                <button id="backFromSendBtn" class="btn-back">← Back</button>
+                <h1>Send Money</h1>
+            </header>
+            
+            <main class="form-content">
+                <div class="balance-info">
+                    <p>Available Balance: ₱<span id="sendBalance">1,000.00</span></p>
+                </div>
+                
+                <form id="sendMoneyForm">
+                    <div class="form-group">
+                        <label for="receiverName">Receiver Name</label>
+                        <input type="text" id="receiverName" name="receiverName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="sendAmount">Amount</label>
+                        <input type="number" id="sendAmount" name="sendAmount" min="1" step="0.01" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Send Money</button>
+                </form>
+            </main>
+        </div>
+    </div>
+
+    <!-- Cash In Page -->
+    <div id="cashInPage" class="page">
+        <div class="container">
+            <header class="page-header">
+                <button id="backFromCashInBtn" class="btn-back">← Back</button>
+                <h1>Cash In</h1>
+            </header>
+            
+            <main class="form-content">
+                <div class="balance-info">
+                    <p>Current Balance: ₱<span id="cashInBalance">1,000.00</span></p>
+                </div>
+                
+                <form id="cashInForm">
+                    <div class="form-group">
+                        <label for="cashInAmount">Amount</label>
+                        <input type="number" id="cashInAmount" name="cashInAmount" min="1" step="0.01" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Cash In</button>
+                </form>
+            </main>
+        </div>
+    </div>
+
+    <!-- Transaction History Page -->
+    <div id="transactionHistoryPage" class="page">
+        <div class="container">
+            <header class="page-header">
+                <button id="backFromHistoryBtn" class="btn-back">← Back</button>
+                <h1>Transaction History</h1>
+            </header>
+            
+            <main class="history-content">
+                <div id="transactionList" class="transaction-list">
+                    <!-- Transactions will be added here dynamically -->
+                </div>
+                <div id="noTransactions" class="no-transactions">
+                    <p>No transactions yet.</p>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
